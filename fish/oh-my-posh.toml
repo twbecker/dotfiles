@@ -1,0 +1,153 @@
+version = 4
+final_space = true
+#cursor_style = 'blinking_bar'
+tooltips_action = 'prepend'
+
+[secondary_prompt]
+  template = '<yellow,transparent></><,yellow> > </><yellow,transparent></> '
+  foreground = 'black'
+  background = 'transparent'
+
+[transient_prompt]
+  template = '󰅂 '
+  foreground = 'yellow'
+  background = 'transparent'
+
+[[blocks]]
+  type = 'prompt'
+  alignment = 'left'
+
+  [[blocks.segments]]
+    powerline_symbol = ''
+    template = ' {{ if .SSHSession }} {{ .UserName }}{{ end }} '
+    foreground = 'black'
+    background = 'yellow'
+    type = 'session'
+    style = 'powerline'
+
+  [[blocks.segments]]
+    template = ' <b>{{ if not .Writable }} {{ end }}{{ path .Path .Location }}</b> '
+    foreground = 'black'
+    powerline_symbol = ''
+    background = 'blue'
+    type = 'path'
+    style = 'powerline'
+
+    [blocks.segments.options]
+      style = 'fish'
+      home_icon = ''
+
+  [[blocks.segments]]
+    template = ' {{ if .UpstreamURL }}{{ url .UpstreamIcon .UpstreamURL }} {{ end }}{{ .HEAD }}{{if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ if .Working.Changed }}  {{ .Working.String }}{{ end }}{{ if .Staging.Changed }}  {{ .Staging.String }}{{ end }} '
+    foreground = 'black'
+    powerline_symbol = ''
+    background = 'green'
+    type = 'git'
+    style = 'powerline'
+
+    [blocks.segments.options]
+      branch_template = '{{ trunc 25 .Branch }}'
+      [blocks.segments.options.upstream_icons]
+        'git.digitalsmiths.net' = ''
+
+  [[blocks.segments]]
+    template = '  '
+    foreground = 'black'
+    powerline_symbol = ''
+    background = 'yellow'
+    type = 'root'
+    style = 'powerline'
+
+
+[[blocks]]
+  type = 'rprompt'
+  alignment = 'right'
+
+  [[blocks.segments]]
+    template = ' {{ if gt .Code 0 }}{{ else }}{{ end }} '
+    foreground = 'black'
+    background = 'red'
+    type = 'status'
+    style = 'powerline'
+    powerline_symbol = ''
+    invert_powerline = true
+
+  [[blocks.segments]]
+    type = 'vimode'
+    template = ' {{ if ne .Mode "insert" }} {{ .Mode }}{{ end }} '
+    foreground = 'black'
+    background = 'green'
+    style = 'diamond'
+    leading_diamond = ''
+    trailing_diamond = ''
+
+  [[blocks.segments]]
+    type = 'text'
+    foreground = 'black'
+    background = 'yellow'
+    template = ' {{ if .Env.DIRENV_DIR }} {{ base .Env.DIRENV_DIR }}{{ end }} '
+    style = 'diamond'
+    leading_diamond = ''
+    trailing_diamond = ''
+
+  [[blocks.segments]]
+    type = 'python'
+    template = '  {{ .Full }} '
+    foreground = 'black'
+    background = 'blue'
+    style = 'diamond'
+    leading_diamond = ''
+    trailing_diamond = ''
+
+    [blocks.segments.options]
+      display_mode = 'environment'
+      tooling = ['uv', 'python']
+
+  [[blocks.segments]]
+    type = 'executiontime'
+    style = 'diamond'
+    leading_diamond = ''
+    trailing_diamond = ''
+    foreground = 'black'
+    background = 'magenta'
+    template = ' 󰔛 {{ .FormattedMs }} '
+
+    [blocks.segments.options]
+      threshold = 500
+      style = 'austin'
+
+[[tooltips]]
+  type = 'java'
+  tips = ['java', 'javac', 'jar']
+  template = '  {{ .Major }} '
+  foreground = 'black'
+  background = 'cyan'
+  style = 'diamond'
+  leading_diamond = ''
+  trailing_diamond = ''
+
+  [tooltips.options]
+    display_mode = 'always'
+
+[[tooltips]]
+  template = '  {{ .Profile }} '
+  foreground = 'black'
+  background = 'red'
+  type = 'aws'
+  style = 'diamond'
+  leading_diamond = ''
+  trailing_diamond = ''
+  tips = ['aws']
+
+  [tooltips.options]
+    display_default = true
+
+[[tooltips]]
+  template = '   {{ .WorkspaceName }} '
+  foreground = 'black'
+  background = 'blue'
+  style = 'diamond'
+  leading_diamond = ''
+  trailing_diamond = ''
+  type = 'terraform' 
+  tips = ['terraform']
