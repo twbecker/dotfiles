@@ -138,7 +138,44 @@ install_dotfiles () {
   link_children "$LINKS_ROOT"
 }
 
+# Puts brew on PATH for the rest of this script, if it's installed anywhere.
+# Checks the standard prefixes too, since a fresh shell may not have them on PATH yet.
+load_brew () {
+  local brew
+  for brew in "$(command -v brew || true)" /opt/homebrew/bin/brew /usr/local/bin/brew
+  do
+    if [ -n "$brew" ] && [ -x "$brew" ]
+    then
+      eval "$("$brew" shellenv)"
+      return 0
+    fi
+  done
+  return 1
+}
+
+install_homebrew () {
+  [ "$(uname -s)" == "Darwin" ] || return 0
+
+  if ! load_brew
+  then
+    info 'installing homebrew\n'
+    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+    load_brew
+    success 'installed homebrew'
+  fi
+
+  info 'installing Brewfile packages\n'
+  brew bundle install --file="$DOTFILES_ROOT/Brewfile"
+  success 'installed Brewfile packages'
+
+  # Upgrade everything installed, not just the Brewfile; pinned packages are skipped.
+  info 'upgrading homebrew packages\n'
+  brew upgrade
+  success 'upgraded homebrew packages'
+}
+
 install_dotfiles
+install_homebrew
 
 echo ''
 echo '  All installed!'

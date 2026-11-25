@@ -11,6 +11,8 @@ Installation should go something like this:
 * `git clone --recursive https://github.com/twbecker/dotfiles ~/.dotfiles`
 * `cd ~/.dotfiles; ./bootstrap`
 
+On macOS, `bootstrap` also installs [Homebrew](https://brew.sh) if it's missing installs everything in the `Brewfile`, and upgrades all unpinned packages.
+
 ## Symlinks
 `bootstrap` symlinks everything under `links/` to the same path under `$HOME`:
 * Files are always linked: `links/.vimrc` → `~/.vimrc`, `links/.local/bin/foo` → `~/.local/bin/foo`
