@@ -11,6 +11,11 @@ Installation should go something like this:
 * `git clone --recursive https://github.com/twbecker/dotfiles ~/.dotfiles`
 * `cd ~/.dotfiles; ./bootstrap`
 
+## Symlinks
+`bootstrap` symlinks everything under `links/` to the same path under `$HOME`:
+* Files are always linked: `links/.vimrc` → `~/.vimrc`, `links/.local/bin/foo` → `~/.local/bin/foo`
+* Directories are descended into, unless they contain a `.link` file, in which case the whole directory is linked: `links/.config/fish/.link` makes `links/.config/fish` → `~/.config/fish`
+
 ## Usage
 I use both Linux and OS X, so there are a couple of facilities to make customizations that are local to a specific machine:
 * Machine specific zsh commands can be placed in .dotfiles/zsh/local.zsh.
