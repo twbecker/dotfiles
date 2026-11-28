@@ -4,9 +4,10 @@
 .vscode
 target/
 *.pyc
+.claude/settings.local.json
+.config/fish/fish_variables
 .envrc
 .direnv/
 .DS_Store
 .terraform/
 .venv/
-venv/
