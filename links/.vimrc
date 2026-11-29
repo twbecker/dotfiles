@@ -38,4 +38,15 @@ syntax on
 " Move according to displayed (not "physical") lines
 nnoremap j gj
 nnoremap k gk
+nnoremap <silent> <C-L> :nohlsearch<CR><C-L>
 cnoremap w!! w !sudo tee % > /dev/null
+
+call plug#begin()
+
+Plug 'vim-airline/vim-airline'
+Plug 'vim-airline/vim-airline-themes'
+Plug 'NoahTheDuke/vim-just'
+Plug 'tpope/vim-sensible'
+Plug 'tpope/vim-surround'
+
+call plug#end()
