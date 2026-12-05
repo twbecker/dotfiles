@@ -4,6 +4,7 @@
 .vscode
 target/
 *.pyc
+*.swp
 .claude/settings.local.json
 .config/fish/fish_variables
 .envrc
