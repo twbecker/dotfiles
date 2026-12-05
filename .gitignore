@@ -1,4 +1,6 @@
 .netrwhist
 local.fish
 local.zsh
+
+links/.config/fish/completions
 vim/autoload
