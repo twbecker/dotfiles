@@ -1,6 +1,6 @@
 fish_add_path ~/bin
-direnv hook fish | source
-source ~/.config/op/plugins.sh
+command -q direnv && direnv hook fish | source
+test -x ~/.config/op/pluigns.sh && source ~/.config/op/plugins.sh
 if status is-interactive
     set -g fish_greeting ""
     set -g fish_key_bindings fish_hybrid_key_bindings
